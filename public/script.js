@@ -26,3 +26,22 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > 760) closeMenu();
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+const revealTargets = document.querySelectorAll(
+  '.hero-content, .hero-visual, .stats, .two-column, .section-heading, .experience, .project-feature, .skill-card, .education-grid, .contact-inner'
+);
+
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  revealTargets.forEach(target => target.classList.add('reveal'));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(target => observer.observe(target));
+} else {
+  revealTargets.forEach(target => target.classList.add('visible'));
+}
